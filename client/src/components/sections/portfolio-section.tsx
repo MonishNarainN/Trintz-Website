@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
+import gsap from 'gsap';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useScrollTrigger } from '@/hooks/use-scroll-trigger';
 import MagneticButton from '@/components/ui/magnetic-button';

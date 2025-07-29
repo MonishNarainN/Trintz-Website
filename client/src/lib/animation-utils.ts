@@ -318,8 +318,9 @@ export class HolographicEffectManager {
     shimmer.style.width = '100%';
     shimmer.style.left = '-100%';
     
-    if (element.style.position !== 'absolute' && element.style.position !== 'relative') {
-      (element as HTMLElement).style.position = 'relative';
+    const htmlElement = element as HTMLElement;
+    if (htmlElement.style.position !== 'absolute' && htmlElement.style.position !== 'relative') {
+      htmlElement.style.position = 'relative';
     }
     
     element.appendChild(shimmer);
@@ -441,8 +442,9 @@ export class LiquidAnimationManager {
     liquid.className = 'absolute inset-0 bg-electric transform scale-x-0 origin-left transition-transform duration-300 ease-out';
     liquid.style.zIndex = '0';
     
-    if (button.style.position !== 'absolute' && button.style.position !== 'relative') {
-      (button as HTMLElement).style.position = 'relative';
+    const htmlButton = button as HTMLElement;
+    if (htmlButton.style.position !== 'absolute' && htmlButton.style.position !== 'relative') {
+      htmlButton.style.position = 'relative';
     }
     
     button.insertBefore(liquid, button.firstChild);
@@ -584,8 +586,7 @@ export function initializeAnimationSystem() {
 
   // Setup global error handling
   gsap.config({
-    nullTargetWarn: false,
-    trialWarn: false
+    nullTargetWarn: false
   });
 
   return AnimationSystem;

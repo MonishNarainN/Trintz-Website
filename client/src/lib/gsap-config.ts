@@ -22,12 +22,15 @@ export function initializeGSAP() {
   // Smooth scroll configuration
   ScrollTrigger.normalizeScroll(true);
 
-  // Performance optimizations
-  gsap.set('[data-gsap]', { 
-    opacity: 0, 
-    y: 50,
-    willChange: 'transform'
-  });
+  // Performance optimizations - only if elements exist
+  const gsapElements = document.querySelectorAll('[data-gsap]');
+  if (gsapElements.length > 0) {
+    gsap.set(gsapElements, { 
+      opacity: 0, 
+      y: 50,
+      willChange: 'transform'
+    });
+  }
 
   // Refresh ScrollTrigger on resize
   let resizeTimeout: NodeJS.Timeout;

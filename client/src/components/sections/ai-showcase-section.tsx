@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import gsap from 'gsap';
 import { Network, Activity, Shield, TrendingUp } from 'lucide-react';
 import { useScrollTrigger } from '@/hooks/use-scroll-trigger';
 import AnimatedCounter from '@/components/ui/animated-counter';
