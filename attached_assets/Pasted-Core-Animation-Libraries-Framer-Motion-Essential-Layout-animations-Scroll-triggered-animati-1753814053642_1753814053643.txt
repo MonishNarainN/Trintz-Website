@@ -1,0 +1,265 @@
+Core Animation Libraries
+Framer Motion (Essential)
+
+Layout animations
+
+Scroll-triggered animations
+
+Path drawing animations
+
+Gesture animations (hover/tap/drag)
+
+React Spring
+
+Physics-based animations
+
+Complex spring transitions
+
+Parallax scrolling effects
+
+Fluid gesture responses
+
+GSAP (GreenSock)
+
+Advanced timeline sequencing
+
+ScrollTrigger animations
+
+Complex SVG animations
+
+Performance-critical animations
+
+Scroll-Based Animations
+Parallax Effects
+
+Multi-layer depth parallax (background/mid/foreground)
+
+Reverse parallax on upward scroll
+
+Inertial scrolling momentum
+
+Horizontal parallax on vertical scroll
+
+Viewport Triggered Animations
+
+Staggered element reveal
+
+Text gradient reveal on scroll
+
+3D card flip on enter
+
+Path-based entry animations
+
+Scroll-Linked Transformations
+
+Perspective shift between sections
+
+Rotation-based scroll progress
+
+Zoom decay effects
+
+Non-linear scroll mapping
+
+Interactive Animations
+Cursor-Based Effects
+
+Magnetic button attraction
+
+RGB split effect on hover
+
+Gradient trail following
+
+Element distortion on proximity
+
+Gesture Animations
+
+Card tilt on mouse move
+
+Physics-based drag constraints
+
+Swipe-powered carousels
+
+Pinch-to-zoom interactions
+
+Hover Micro-Interactions
+
+Liquid fill effects
+
+Holographic material shifts
+
+Quantum dot particle emission
+
+Hexagon grid expansion
+
+AI Visualization Animations
+Neural Network Effects
+
+Interactive node connections
+
+Data stream simulations
+
+Pulse propagation animations
+
+Weight visualization overlays
+
+Algorithm Visualizers
+
+Decision tree expansion
+
+Clustering animations
+
+Regression line fitting
+
+Feature importance weighting
+
+Data Processing Animations
+
+Real-time data streaming
+
+Transformation pipelines
+
+Animated charts/graphs
+
+Predictive path visualization
+
+UI/UX Animations
+Page Transitions
+
+Holographic refraction effects
+
+Fluid morphing shapes
+
+3D cube rotations
+
+Depth-based fades
+
+Loading States
+
+Quantum spinner animations
+
+Progressive skeleton loading
+
+Neural network loading
+
+Algorithmic pattern generators
+
+Form Interactions
+
+Floating label transformations
+
+Validation wave effects
+
+AI suggestion animations
+
+Focus-triggered visualizations
+
+Background/Atmospheric Effects
+Particle Systems
+
+WebGL particles (react-three-fiber)
+
+Animated noise fields
+
+Interactive particle fields
+
+Depth-sorted particles
+
+Dynamic Textures
+
+Animated gradient maps
+
+Perlin noise displacement
+
+SVG pattern animations
+
+Liquid simulation backgrounds
+
+Lighting Effects
+
+Ray-traced reflections
+
+Ambient occlusion animations
+
+Dynamic shadow casting
+
+Glitch light transitions
+
+Typography Animations
+Text Effects
+
+Gradient scrolling text
+
+Kinetic type with spring physics
+
+Character-by-character reveal
+
+Text path deformation
+
+Data Visualization
+
+Animated counters
+
+Live metric tickers
+
+Predictive value projections
+
+Uncertainty visualization
+
+Performance Optimization
+Animation Techniques
+
+Motion.div with layout="position"
+
+Will-change property management
+
+IntersectionObserver triggers
+
+RequestAnimationFrame batching
+
+GPU-accelerated transforms
+
+Lazy Loading Strategies
+
+Component-level animation loading
+
+Priority-based sequencing
+
+Reduced-motion alternatives
+
+Animation bundle splitting
+
+Mobile-Specific Animations
+Touch Interactions
+
+Haptic feedback integration
+
+Swipe gesture animations
+
+Device orientation effects
+
+Pinch-to-zoom transitions
+
+Adaptive Animations
+
+Reduced complexity on mobile
+
+Touch-optimized parallax
+
+Performance budgets per device
+
+Battery-conservation modes
+
+Implementation Tips
+Use motion components from Framer Motion as wrappers
+
+Implement custom hooks for scroll progress tracking
+
+Create reusable animation variants
+
+Use Tailwind's @keyframes and animation utilities for simple effects
+
+Combine CSS animations with JavaScript libraries
+
+Implement animation context providers for global control
+
+Use React's useLayoutEffect for smooth transitions

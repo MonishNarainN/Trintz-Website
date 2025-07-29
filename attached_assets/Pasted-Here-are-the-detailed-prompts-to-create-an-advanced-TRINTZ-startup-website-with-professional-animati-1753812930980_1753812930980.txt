@@ -1,0 +1,75 @@
+Here are the detailed prompts to create an advanced TRINTZ startup website with professional animations and parallax effects:
+
+### 1. **Visual Design Direction**
+- "Create a monochromatic theme using black, white, and electric blue (#00f0ff) as accent color"
+- "Implement glassmorphism UI elements with frosted glass effects and subtle borders"
+- "Use geometric abstract shapes as background elements with dynamic movement"
+- "Apply dark mode aesthetic with pure black (#000) backgrounds and true white (#fff) text"
+
+### 2. **Advanced Parallax System**
+- "Implement multi-layered parallax with 3 depth levels: foreground, content layer, and background"
+- "Create differential scrolling speeds: Background moves at 30% speed, mid-layer at 70%, foreground at 100%"
+- "Enable reverse parallax effect when scrolling upward for seamless bidirectional motion"
+- "Add inertial scrolling effect where elements continue moving briefly after scroll stops"
+
+### 3. **Scroll-Triggered Animations**
+- "Develop staggered animation sequence for service cards: Each card sequentially slides up with 0.2s delay"
+- "Create path-based animations for team member photos: Circular entry paths with rotation"
+- "Implement text gradient reveal effect for section headings on scroll"
+- "Design viewport-triggered particle systems that emit from section edges"
+
+### 4. **AI Integration Showcases**
+- "Create interactive neural network visualization that connects when services come into view"
+- "Design real-time data stream animation for AI capabilities section with floating data points"
+- "Implement animated decision tree diagram that expands on hover for AI process explanation"
+- "Add voice interface simulation with waveform visualization for AI interaction demo"
+
+### 5. **Dynamic Page Transitions**
+- "Create holographic page transition effect with light refraction patterns"
+- "Implement 3D cube rotation animation between main sections"
+- "Design fluid morphing navigation that transforms shape when moving between pages"
+- "Add perspective shift effect when scrolling between sections"
+
+### 6. **Interactive Elements**
+- "Create magnetic cursor effect where UI elements attract pointer on hover"
+- "Implement gravity simulation for portfolio items that settle into grid positions"
+- "Design RGB split effect on card hover with color channel displacement"
+- "Add physics-based interaction to team photos that tilt based on cursor position"
+
+### 7. **Technical Animation Features**
+- "Use WebGL for advanced particle systems in hero section"
+- "Implement signed distance fields (SDF) for smooth shape morphing animations"
+- "Apply perlin noise algorithms to create organic background movements"
+- "Use SVG path animation for custom shape transitions"
+
+### 8. **Performance Optimization**
+- "Implement scroll-linked animation using requestAnimationFrame"
+- "Use intersection observers for efficient animation triggering"
+- "Apply will-change CSS property to animated elements"
+- "Implement lazy loading for off-screen animations"
+
+### 9. **Specialized Section Effects**
+- **Services Page**: "Animated circuit board background with pulsing connections between services"
+- **Team Page**: "Holographic profile cards with depth-based parallax on mouse move"
+- **Portfolio**: "Infinite 3D carousel with perspective distortion"
+- **Contact Form**: "Neural network visualization that activates when form fields are focused"
+
+### 10. **Micro-Interactions**
+- "AI-powered chatbot bubble with fluid morphing animation"
+- "Animated progress indicators with quantum dot effects"
+- "Hover-triggered hexagon grid patterns on service cards"
+- "Kinetic typography for statistics counters with spring physics"
+
+### 11. **Responsive Considerations**
+- "Adaptive parallax: Reduce layer count on mobile while maintaining core effects"
+- "Mobile-specific animations: Swipe-triggered transitions for touch devices"
+- "Priority-based animation loading: Critical animations first, complex effects only on desktop"
+- "Orientation-aware animations: Different effects in portrait vs landscape"
+
+### 12. **Brand-Specific Elements**
+- "TRINTZ logo deconstruction animation on page load"
+- "Custom animated loading spinner with brand colors"
+- "Signature data stream effect at page footer"
+- "Animated word cloud of technologies used floating in background"
+
+These prompts focus on creating a cutting-edge website that demonstrates TRINTZ's expertise in AI integration and advanced web development through sophisticated animations and visual effects. The implementation should prioritize seamless performance while delivering a visually stunning experience that reinforces the startup's technical capabilities.
