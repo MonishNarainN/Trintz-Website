@@ -81,58 +81,90 @@ export default function ServicesSection() {
   });
 
   return (
-    <section ref={sectionRef} id="services" className="py-20 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref={sectionRef} id="services" className="min-h-screen py-8 sm:py-12 md:py-16 lg:py-20 bg-background flex items-center relative z-10">
+      <div className="w-full max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         <motion.div
           ref={titleRef}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16"
           initial={{ opacity: 0, y: 50 }}
         >
-          <h2 className="text-4xl font-bold mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 md:mb-6 leading-tight">
             Our <span className="gradient-text">Pompe Services</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-xs sm:max-w-2xl md:max-w-3xl mx-auto leading-relaxed">
             Comprehensive AI integration and web development services designed to accelerate your digital transformation journey.
           </p>
         </motion.div>
 
-        <div ref={cardsRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              className="group holographic-card rounded-2xl p-8 hover:shadow-2xl transition-all duration-300"
+              className="glass-card p-4 sm:p-6 md:p-8 relative overflow-hidden group"
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
               whileHover={{ 
+                y: -10,
                 scale: 1.02,
-                rotateY: 5,
-                rotateX: 5
+                transition: { duration: 0.3, type: 'spring', stiffness: 300 }
               }}
-              style={{ transformPerspective: 1000 }}
             >
-              <div className={`w-16 h-16 bg-gradient-to-br ${service.gradient} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                <service.icon className="w-8 h-8 text-white" />
-              </div>
-              
-              <h3 className="text-xl font-semibold mb-4">{service.title}</h3>
-              
-              <p className="text-muted-foreground mb-6">{service.description}</p>
-              
-              <ul className="space-y-2">
-                {service.features.map((feature, featureIndex) => (
-                  <motion.li
-                    key={feature}
-                    className="flex items-center text-sm text-muted-foreground"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: featureIndex * 0.1 }}
-                  >
-                    <div className="w-2 h-2 bg-electric rounded-full mr-3" />
-                    {feature}
-                  </motion.li>
-                ))}
-              </ul>
+              {/* Service Icon */}
+              <motion.div
+                className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 bg-gradient-to-br ${service.gradient}`}
+                whileHover={{
+                  scale: 1.1,
+                  rotate: 5,
+                  transition: { duration: 0.2 }
+                }}
+              >
+                <service.icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
+              </motion.div>
 
-              {/* Hover effect overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-electric/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
+              {/* Service Content */}
+              <motion.div
+                whileHover={{ 
+                  y: -5,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold mb-2 sm:mb-3 md:mb-4 leading-tight">{service.title}</h3>
+                <p className="text-xs sm:text-sm md:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed">{service.description}</p>
+
+                {/* Features List */}
+                <ul className="space-y-2 sm:space-y-3">
+                  {service.features.map((feature, featureIndex) => (
+                    <motion.li
+                      key={feature}
+                      className="flex items-center space-x-2 text-xs sm:text-sm"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 + featureIndex * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ 
+                        x: 5,
+                        transition: { duration: 0.2 }
+                      }}
+                    >
+                      <motion.div
+                        className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-electric rounded-full flex-shrink-0"
+                        whileHover={{
+                          scale: 1.5,
+                          transition: { duration: 0.2 }
+                        }}
+                      />
+                      <span className="leading-relaxed">{feature}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              {/* Hover Glow Effect */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-br from-electric/5 to-transparent rounded-xl"
+                initial={{ opacity: 0 }}
+                whileHover={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              />
             </motion.div>
           ))}
         </div>

@@ -5,7 +5,7 @@ import AboutSection from '@/components/sections/about-section';
 import ServicesSection from '@/components/sections/services-section';
 import AIShowcaseSection from '@/components/sections/ai-showcase-section';
 import TeamSection from '@/components/sections/team-section';
-import PortfolioSection from '@/components/sections/portfolio-section';
+import ProjectsSection from '@/components/sections/projects-section';
 import ContactSection from '@/components/sections/contact-section';
 import Footer from '@/components/layout/footer';
 import BackgroundGeometry from '@/components/ui/background-geometry';
@@ -17,16 +17,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground relative overflow-x-hidden">
       <BackgroundGeometry />
       <Navigation />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <AboutSection />
         <ServicesSection />
         <AIShowcaseSection />
         <TeamSection />
-        <PortfolioSection />
+        <ProjectsSection />
         <ContactSection />
       </main>
       <Footer />

@@ -47,25 +47,35 @@ app.use((req, res, next) => {
     throw err;
   });
 
-  // importantly only setup vite in development and after
-  // setting up all the other routes so the catch-all route
-  // doesn't interfere with the other routes
-  if (app.get("env") === "development") {
-    await setupVite(app, server);
-  } else {
-    serveStatic(app);
-  }
+  // Force development mode for Vite - but after API routes
+  await setupVite(app, server);
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+  // Serve the app on port 5173 for Vite development
+  const defaultPort = parseInt(process.env.PORT || '5173', 10);
+  
+  const startServer = (port: number): Promise<number> => {
+    return new Promise((resolve, reject) => {
+      server.listen({
+        port,
+        host: "0.0.0.0",
+      }, () => {
+        log(`serving on port ${port}`);
+        resolve(port);
+      }).on('error', (err: any) => {
+        if (err.code === 'EADDRINUSE') {
+          log(`Port ${port} is busy, trying port ${port + 1}...`);
+          resolve(startServer(port + 1));
+        } else {
+          reject(err);
+        }
+      });
+    });
+  };
+
+  try {
+    await startServer(defaultPort);
+  } catch (err) {
+    log(`Failed to start server: ${err}`);
+    process.exit(1);
+  }
 })();

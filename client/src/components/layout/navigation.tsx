@@ -9,7 +9,7 @@ const navigationItems = [
   { href: '#services', label: 'Services' },
   { href: '#ai-integration', label: 'AI Integration' },
   { href: '#team', label: 'Team' },
-  { href: '#portfolio', label: 'Portfolio' },
+  { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -42,7 +42,7 @@ export default function Navigation() {
         scrolled ? 'glass-nav shadow-lg' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <motion.div
@@ -50,19 +50,19 @@ export default function Navigation() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <h1 className="text-2xl font-bold gradient-text cursor-pointer">
+            <h1 className="text-xl sm:text-2xl font-bold gradient-text cursor-pointer drop-shadow-lg">
               TRINTZ
             </h1>
           </motion.div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className="ml-4 sm:ml-10 flex items-baseline space-x-4 sm:space-x-8">
               {navigationItems.map((item, index) => (
                 <motion.button
                   key={item.href}
                   onClick={() => handleNavClick(item.href)}
-                  className="magnetic-hover px-3 py-2 text-sm font-medium hover:text-electric transition-colors"
+                  className="magnetic-hover px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium text-black hover:text-electric transition-colors drop-shadow-lg"
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
@@ -72,13 +72,6 @@ export default function Navigation() {
                   {item.label}
                 </motion.button>
               ))}
-              <MagneticButton
-                onClick={() => handleNavClick('#contact')}
-                variant="primary"
-                className="px-4 py-2 text-sm font-medium"
-              >
-                Contact
-              </MagneticButton>
             </div>
           </div>
 
@@ -86,9 +79,10 @@ export default function Navigation() {
           <div className="md:hidden">
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-foreground hover:text-electric transition-colors"
+              className="text-black hover:text-electric transition-colors drop-shadow-lg"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
+              aria-label="Toggle navigation menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </motion.button>
@@ -101,15 +95,17 @@ export default function Navigation() {
           animate={{ height: isOpen ? 'auto' : 0 }}
           className="md:hidden overflow-hidden"
         >
-          <div className="px-2 pt-2 pb-3 space-y-1 glass-card mt-2">
+          <div className="px-2 pt-2 pb-3 space-y-1 glass-card mt-2 rounded-lg shadow-lg">
             {navigationItems.map((item, index) => (
               <motion.button
                 key={item.href}
                 onClick={() => handleNavClick(item.href)}
-                className="block w-full text-left px-3 py-2 text-base font-medium hover:text-electric transition-colors"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                className="block w-full text-left px-3 py-2 text-sm font-medium text-black hover:text-electric transition-colors"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
               >
                 {item.label}
               </motion.button>

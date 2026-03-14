@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { Linkedin, Twitter, Github, Youtube } from 'lucide-react';
+import { Linkedin, Twitter, Github, Instagram, Facebook } from 'lucide-react';
 
 const footerLinks = {
   quickLinks: [
     { label: 'About', href: '#about' },
     { label: 'Services', href: '#services' },
-    { label: 'Portfolio', href: '#portfolio' },
+    { label: 'Projects', href: '#projects' },
     { label: 'Team', href: '#team' },
     { label: 'Contact', href: '#contact' }
   ],
@@ -24,10 +24,11 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Github, href: '#', label: 'GitHub' },
-  { icon: Youtube, href: '#', label: 'YouTube' }
+  { icon: Linkedin, href: 'https://linkedin.com/company/trintz', label: 'LinkedIn' },
+  { icon: Twitter, href: 'https://twitter.com/trintz_ai', label: 'Twitter' },
+  { icon: Github, href: 'https://github.com/trintz', label: 'GitHub' },
+  { icon: Instagram, href: 'https://instagram.com/trintz_ai', label: 'Instagram' },
+  { icon: Facebook, href: 'https://facebook.com/trintz.ai', label: 'Facebook' }
 ];
 
 export default function Footer() {

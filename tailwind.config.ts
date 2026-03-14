@@ -44,6 +44,15 @@ export default {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
+        electric: "var(--electric-blue)",
+        sandstone: {
+          50: "var(--sandstone-50)",
+          100: "var(--sandstone-100)",
+          200: "var(--sandstone-200)",
+          300: "var(--sandstone-300)",
+          400: "var(--sandstone-400)",
+          500: "var(--sandstone-500)",
+        },
         chart: {
           "1": "var(--chart-1)",
           "2": "var(--chart-2)",

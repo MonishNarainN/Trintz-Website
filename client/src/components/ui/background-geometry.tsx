@@ -51,38 +51,34 @@ export default function BackgroundGeometry() {
   return (
     <div 
       ref={containerRef}
-      className="fixed inset-0 pointer-events-none z-0 transition-transform duration-1000 ease-out"
+      className="fixed inset-0 pointer-events-none z-0 opacity-10"
     >
-      {/* Particle System */}
-      <ParticleSystem />
-      
       {/* Geometric Shapes */}
       {geometricShapes.map((shape, index) => (
         <motion.div
           key={index}
-          className={`absolute ${shape.position} ${shape.size} ${shape.rotation} ${shape.animation}`}
+          className={`absolute ${shape.size} ${shape.position} ${shape.rotation} ${shape.animation} border border-electric/20 rounded-lg`}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 0.1, scale: 1 }}
-          transition={{ delay: index * 0.5, duration: 1 }}
-        >
-          {shape.type === 'square' && (
-            <div className="w-full h-full border border-sandstone-200" />
-          )}
-          {shape.type === 'circle' && (
-            <div className="w-full h-full bg-gradient-to-br from-sandstone-100 to-sandstone-200 rounded-full" />
-          )}
-          {shape.type === 'rectangle' && (
-            <div className="w-full h-full border-2 border-electric/20" />
-          )}
-        </motion.div>
+          animate={{ 
+            opacity: [0.1, 0.3, 0.1], 
+            scale: [1, 1.1, 1],
+            rotate: [0, 360]
+          }}
+          transition={{
+            duration: 10 + index * 2,
+            repeat: Infinity,
+            ease: 'linear'
+          }}
+        />
       ))}
 
-      {/* Neural Grid Pattern */}
-      <div className="absolute inset-0 neural-grid opacity-5" />
-      
-      {/* Ambient Light Effects */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-electric/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-sandstone-300/5 rounded-full blur-3xl" />
+      {/* Particle System */}
+      <div className="absolute inset-0 opacity-30">
+        <ParticleSystem />
+      </div>
+
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-electric/5" />
     </div>
   );
 }

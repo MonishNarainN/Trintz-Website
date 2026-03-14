@@ -27,6 +27,7 @@
   /* Custom TRINTZ Theme Variables */
   --electric-blue: hsl(186, 100%, 50%);
   --electric-blue-foreground: hsl(210, 40%, 98%);
+  --electric: hsl(186, 100%, 50%);
   --sandstone-50: hsl(36, 44%, 96%);
   --sandstone-100: hsl(36, 33%, 87%);
   --sandstone-200: hsl(35, 31%, 79%);
@@ -71,10 +72,129 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     overflow-x: hidden;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+    position: relative;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Account for fixed navbar */
+    height: 100%;
+  }
+
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Ensure all sections are visible */
+  section {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Section specific styling */
+  section[id] {
+    scroll-margin-top: 80px; /* Account for fixed navbar */
+  }
+
+  /* Ensure proper content visibility */
+  .section-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Enhanced scroll behavior */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    scroll-behavior: smooth;
+  }
+
+  /* Smooth transitions for all elements */
+  * {
+    transition: all 0.3s ease;
+  }
+
+  /* Ensure proper z-index layering */
+  .z-0 { z-index: 0; }
+  .z-10 { z-index: 10; }
+  .z-20 { z-index: 20; }
+  .z-30 { z-index: 30; }
+  .z-40 { z-index: 40; }
+  .z-50 { z-index: 50; }
+
+  /* Enhanced visibility for all content */
+  .content-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  /* Ensure buttons are always visible */
+  button, .btn, [role="button"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Debug: Force visibility for all main content */
+  main, .main-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    position: relative !important;
+    z-index: 10 !important;
+  }
+
+  /* Debug: Ensure all text is visible */
+  h1, h2, h3, h4, h5, h6, p, span, div {
+    color: inherit !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Debug: Force background colors */
+  .bg-background {
+    background-color: var(--background) !important;
+  }
+
+  .bg-foreground {
+    background-color: var(--foreground) !important;
+  }
+
+  /* Custom scrollbar for better UX */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--electric-blue), #00b3ff);
+    border-radius: 6px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #00b3ff, var(--electric-blue));
   }
 }
 
@@ -95,6 +215,31 @@
     background-clip: text;
   }
 
+  /* 3D Perspective Utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-800 {
+    perspective: 800px;
+  }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .transform-style-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .force-3d {
+    transform: translateZ(0);
+  }
+
   /* Neural network node animation */
   .neural-node {
     width: 12px;
@@ -102,44 +247,35 @@
     background: var(--electric-blue);
     border-radius: 50%;
     position: absolute;
-    box-shadow: 0 0 20px hsla(186, 100%, 50%, 0.5);
-    animation: pulse-neural 3s ease-in-out infinite;
+    animation: pulse-neural 2s ease-in-out infinite;
   }
 
   .neural-connection {
-    position: absolute;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+    stroke: var(--electric-blue);
+    stroke-width: 2;
     opacity: 0.6;
-    animation: flow-neural 2s linear infinite;
+    animation: flow-neural 3s linear infinite;
   }
 
-  /* Magnetic hover effect */
   .magnetic-hover {
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    cursor: pointer;
+    transition: transform 0.3s ease;
+    will-change: transform;
   }
 
   .magnetic-hover:hover {
-    transform: translateY(-5px) scale(1.02);
+    transform: scale(1.05) translateZ(10px);
   }
 
-  /* Particle animation */
   .particle {
     position: absolute;
-    width: 4px;
-    height: 4px;
-    background: var(--electric-blue);
     border-radius: 50%;
-    animation: float-particle 8s ease-in-out infinite;
-    opacity: 0.7;
+    animation: float-particle 4s ease-in-out infinite;
   }
 
-  /* Scroll reveal animation */
   .scroll-reveal {
     opacity: 0;
     transform: translateY(50px);
-    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: all 0.8s ease;
   }
 
   .scroll-reveal.revealed {
@@ -147,16 +283,14 @@
     transform: translateY(0);
   }
 
-  /* Holographic card effect */
   .holographic-card {
-    background: linear-gradient(135deg, 
-      hsla(0, 0%, 100%, 0.1),
-      hsla(0, 0%, 100%, 0.05)
-    );
-    backdrop-filter: blur(10px);
-    border: 1px solid hsla(0, 0%, 100%, 0.2);
     position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
     overflow: hidden;
+    transition: all 0.3s ease;
   }
 
   .holographic-card::before {
@@ -169,7 +303,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      hsla(186, 100%, 50%, 0.4),
+      rgba(255, 255, 255, 0.2),
       transparent
     );
     transition: left 0.5s ease;
@@ -179,72 +313,68 @@
     left: 100%;
   }
 
-  /* Circuit board pattern */
   .circuit-pattern {
     background-image: 
-      radial-gradient(circle at 1px 1px, var(--electric-blue) 1px, transparent 0);
+      linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px);
     background-size: 20px 20px;
-    opacity: 0.1;
-  }
+    animation: holographic-shimmer 3s ease-in-out infinite;
 }
 
-@layer utilities {
-  /* Custom animations */
   @keyframes float-particle {
     0%, 100% { 
-      transform: translateY(0px) rotate(0deg); 
-    }
-    25% { 
-      transform: translateY(-10px) rotate(90deg); 
+      transform: translateY(0px) translateZ(0px);
     }
     50% { 
-      transform: translateY(-20px) rotate(180deg); 
-    }
-    75% { 
-      transform: translateY(-10px) rotate(270deg); 
+      transform: translateY(-20px) translateZ(10px);
     }
   }
 
   @keyframes pulse-neural {
     0%, 100% { 
-      opacity: 0.7;
       transform: scale(1);
+      opacity: 0.8;
     }
     50% { 
-      opacity: 1;
       transform: scale(1.2);
+      opacity: 1;
     }
   }
 
   @keyframes flow-neural {
     0% { 
-      transform: translateX(-100%);
+      stroke-dasharray: 0 100;
       opacity: 0;
     }
     50% { 
-      opacity: 1;
+      opacity: 0.8;
     }
     100% { 
-      transform: translateX(100%);
+      stroke-dasharray: 100 0;
       opacity: 0;
     }
   }
 
   @keyframes holographic-shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
+    0%, 100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.8;
+    }
   }
 
   @keyframes data-stream {
-    0% { transform: translateY(0); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-100vh); opacity: 0; }
+    0% {
+      transform: translateY(100vh);
+    }
+    100% {
+      transform: translateY(-100vh);
+    }
   }
 
-  /* Animation utility classes */
   .animate-float {
-    animation: float-particle 6s ease-in-out infinite;
+    animation: float-particle 4s ease-in-out infinite;
   }
 
   .animate-pulse-slow {
@@ -252,14 +382,13 @@
   }
 
   .animate-spin-slow {
-    animation: spin 8s linear infinite;
+    animation: spin 20s linear infinite;
   }
 
   .animate-data-stream {
     animation: data-stream 3s linear infinite;
   }
 
-  /* Perspective utilities */
   .perspective-1000 {
     perspective: 1000px;
   }
@@ -268,25 +397,26 @@
     transform-style: preserve-3d;
   }
 
-  /* Gradient utilities */
   .bg-electric-gradient {
-    background: linear-gradient(135deg, var(--electric-blue), hsl(186, 100%, 40%));
+    background: linear-gradient(135deg, var(--electric-blue), #00b3ff);
   }
 
   .bg-sandstone-gradient {
-    background: linear-gradient(135deg, var(--sandstone-300), var(--sandstone-500));
+    background: linear-gradient(135deg, var(--sandstone-100), var(--sandstone-200));
   }
 
-  /* Glass morphism variations */
   .glass-card {
-    @apply glassmorphism rounded-2xl shadow-xl;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
 
   .glass-nav {
-    @apply glassmorphism shadow-lg;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  /* Text effects */
   .text-electric {
     color: var(--electric-blue);
   }
@@ -295,16 +425,265 @@
     color: var(--sandstone-500);
   }
 
-  /* Neural network utilities */
   .neural-grid {
-    background-image: 
-      linear-gradient(var(--electric-blue) 1px, transparent 1px),
-      linear-gradient(90deg, var(--electric-blue) 1px, transparent 1px);
-    background-size: 20px 20px;
-    opacity: 0.1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
   }
 
-  /* Responsive animation controls */
+  /* Performance optimizations */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+
+  /* Advanced 3D transforms */
+  .rotate-3d-x {
+    transform: rotateX(var(--rotation-x, 0deg));
+  }
+
+  .rotate-3d-y {
+    transform: rotateY(var(--rotation-y, 0deg));
+  }
+
+  .rotate-3d-z {
+    transform: rotateZ(var(--rotation-z, 0deg));
+  }
+
+  .translate-3d {
+    transform: translate3d(var(--translate-x, 0), var(--translate-y, 0), var(--translate-z, 0));
+  }
+
+  .scale-3d {
+    transform: scale3d(var(--scale-x, 1), var(--scale-y, 1), var(--scale-z, 1));
+  }
+
+  /* Parallax layers */
+  .parallax-layer-1 {
+    transform: translateZ(-100px);
+  }
+
+  .parallax-layer-2 {
+    transform: translateZ(-50px);
+  }
+
+  .parallax-layer-3 {
+    transform: translateZ(0px);
+  }
+
+  .parallax-layer-4 {
+    transform: translateZ(50px);
+  }
+
+  .parallax-layer-5 {
+    transform: translateZ(100px);
+  }
+
+  /* Text animation utilities */
+  .text-reveal {
+    overflow: hidden;
+  }
+
+  .text-reveal span {
+    display: inline-block;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+  }
+
+  .text-reveal.revealed span {
+    transform: translateY(0);
+  }
+
+  /* Magnetic effect utilities */
+  .magnetic-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .magnetic-element {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Scroll-triggered animations */
+  .scroll-fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .scroll-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-slide-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.6s ease;
+  }
+
+  .scroll-slide-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .scroll-slide-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.6s ease;
+  }
+
+  .scroll-slide-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .scroll-scale-in {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease;
+  }
+
+  .scroll-scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Enhanced Button Styling */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--electric-blue), #00b3ff);
+    color: white;
+    border: 2px solid var(--electric-blue);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #00b3ff, var(--electric-blue));
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--electric-blue);
+    border: 2px solid var(--electric-blue);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+    font-weight: 600;
+  }
+
+  .btn-outline:hover {
+    background: var(--electric-blue);
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--sandstone-200), var(--sandstone-300));
+    color: var(--sandstone-800);
+    border: 2px solid var(--sandstone-300);
+    box-shadow: 0 4px 15px rgba(32, 22%, 55%, 0.2);
+    font-weight: 600;
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, var(--sandstone-300), var(--sandstone-400));
+    box-shadow: 0 6px 20px rgba(32, 22%, 55%, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Button size utilities */
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 0.375rem;
+  }
+
+  .btn-md {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    border-radius: 0.5rem;
+  }
+
+  .btn-xl {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.25rem;
+    border-radius: 0.5rem;
+  }
+
+  /* Button states */
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .btn:focus {
+    outline: 2px solid var(--electric-blue);
+    outline-offset: 2px;
+  }
+
+  /* Enhanced magnetic button effects */
+  .magnetic-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .magnetic-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .magnetic-btn:hover::before {
+    left: 100%;
+  }
+
+  /* Focus styles */
+  .focus-electric:focus {
+    outline: 2px solid var(--electric-blue);
+    outline-offset: 2px;
+  }
+
+  /* Accessibility and performance */
   @media (prefers-reduced-motion: reduce) {
     .animate-float,
     .animate-pulse-slow,
@@ -318,44 +697,24 @@
     }
   }
 
-  /* Mobile optimization */
   @media (max-width: 768px) {
     .particle {
-      animation-duration: 12s;
+      display: none;
     }
     
     .magnetic-hover:hover {
-      transform: translateY(-2px) scale(1.01);
+      transform: none;
     }
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--muted);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--electric-blue);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(186, 100%, 40%);
 }
 
 /* Selection styling */
 ::selection {
   background: var(--electric-blue);
-  color: var(--electric-blue-foreground);
-}
+    color: white;
+  }
 
-/* Focus styles */
-.focus-electric:focus {
-  outline: 2px solid var(--electric-blue);
-  outline-offset: 2px;
+  ::-moz-selection {
+    background: var(--electric-blue);
+    color: white;
+  }
 }

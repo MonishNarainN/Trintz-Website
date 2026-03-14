@@ -7,58 +7,47 @@ import MagneticButton from '@/components/ui/magnetic-button';
 
 const teamMembers = [
   {
-    name: 'Alex Chen',
-    role: 'AI Engineering Lead',
-    bio: 'PhD in Machine Learning with 8+ years of experience in neural network architecture and deep learning systems.',
-    avatar: 'AC',
+    name: "Gangeswara",
+    role: "AI Research Lead",
+    bio: "Pioneering AI solutions with 8+ years in machine learning and neural networks.",
+    avatar: "G", // Use 'G' as the profile pic
+    skills: ["TensorFlow", "PyTorch", "Python", "ML", "Deep Learning"],
     social: [
-      { icon: Linkedin, href: '#' },
-      { icon: Github, href: '#' },
-      { icon: Twitter, href: '#' }
+      { icon: Linkedin, href: "https://linkedin.com/in/sarahchen" },
+      { icon: Github, href: "https://github.com/sarahchen" }
     ]
   },
   {
-    name: 'Sarah Rodriguez',
-    role: 'Full-Stack Developer',
-    bio: 'Expert in React, Node.js, and cloud architecture with a passion for creating scalable web applications.',
-    avatar: 'SR',
+    name: "Monish Narain",
+    role: "Full-Stack Architect",
+    bio: "Building scalable web applications with cutting-edge technologies and best practices.",
+    avatar: "M", // Use 'M' as the profile pic
+    skills: ["React", "Node.js", "TypeScript", "AWS", "MongoDB"],
     social: [
-      { icon: Linkedin, href: '#' },
-      { icon: Github, href: '#' },
-      { icon: Globe, href: '#' }
+      { icon: Linkedin, href: "https://linkedin.com/in/marcusrodriguez" },
+      { icon: Github, href: "https://github.com/marcusrodriguez" }
     ]
   },
   {
-    name: 'Marcus Johnson',
-    role: 'Data Scientist',
-    bio: 'Specializes in predictive modeling and statistical analysis with extensive experience in Python and R.',
-    avatar: 'MJ',
+    name: "Elena Petrov",
+    role: "UX/UI Designer",
+    bio: "Creating intuitive user experiences that bridge the gap between AI and human interaction.",
+    avatar: "/avatars/elena.jpg",
+    skills: ["Figma", "Adobe XD", "Prototyping", "User Research", "Design Systems"],
     social: [
-      { icon: Linkedin, href: '#' },
-      { icon: Github, href: '#' },
-      { icon: Globe, href: '#' }
+      { icon: Linkedin, href: "https://linkedin.com/in/elenapetrov" },
+      { icon: Twitter, href: "https://twitter.com/elenapetrov" }
     ]
   },
   {
-    name: 'Emma Thompson',
-    role: 'UX Designer',
-    bio: 'Creates intuitive user experiences with a focus on accessibility and human-centered design principles.',
-    avatar: 'ET',
+    name: "David Kim",
+    role: "DevOps Engineer",
+    bio: "Ensuring seamless deployment and infrastructure management for AI-powered applications.",
+    avatar: "/avatars/david.jpg",
+    skills: ["Docker", "Kubernetes", "AWS", "CI/CD", "Monitoring"],
     social: [
-      { icon: Linkedin, href: '#' },
-      { icon: Globe, href: '#' },
-      { icon: Twitter, href: '#' }
-    ]
-  },
-  {
-    name: 'David Kumar',
-    role: 'DevOps Engineer',
-    bio: 'Ensures seamless deployment and scaling with expertise in Kubernetes, Docker, and cloud infrastructure.',
-    avatar: 'DK',
-    social: [
-      { icon: Linkedin, href: '#' },
-      { icon: Github, href: '#' },
-      { icon: Globe, href: '#' }
+      { icon: Linkedin, href: "https://linkedin.com/in/davidkim" },
+      { icon: Github, href: "https://github.com/davidkim" }
     ]
   }
 ];
@@ -95,7 +84,7 @@ export default function TeamSection() {
   });
 
   return (
-    <section ref={sectionRef} id="team" className="py-20 bg-background">
+    <section ref={sectionRef} id="team" className="min-h-screen py-20 bg-background flex items-center relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={titleRef}
@@ -111,69 +100,75 @@ export default function TeamSection() {
           </p>
         </motion.div>
 
-        <div ref={cardsRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {teamMembers.map((member, index) => (
             <motion.div
               key={member.name}
-              className="group holographic-card rounded-2xl p-8 text-center"
+              className="glass-card p-8 text-center relative overflow-hidden group"
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: index * 0.2 }}
+              viewport={{ once: true }}
               whileHover={{ 
-                scale: 1.05,
-                rotateY: 5,
-                rotateX: 5
+                y: -10,
+                scale: 1.02,
+                transition: { duration: 0.3, type: 'spring', stiffness: 300 }
               }}
-              style={{ transformPerspective: 1000 }}
             >
               {/* Avatar */}
-              <div className="relative mb-6">
-                <div className="w-32 h-32 rounded-full mx-auto bg-gradient-to-br from-electric/20 to-sandstone-300/20 flex items-center justify-center text-3xl font-bold gradient-text shadow-lg group-hover:shadow-xl transition-shadow">
-                  {member.avatar}
+              <motion.div
+                className="w-24 h-24 bg-gradient-to-br from-electric to-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold"
+                whileHover={{
+                  scale: 1.1,
+                  rotate: 5,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                {member.name.split(' ').map(n => n[0]).join('')}
+              </motion.div>
+
+              {/* Member Info */}
+              <motion.div
+                whileHover={{ 
+                  y: -5,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                <h3 className="text-xl font-semibold mb-2">{member.name}</h3>
+                <p className="text-electric font-medium mb-3">{member.role}</p>
+                <p className="text-muted-foreground text-sm mb-4">{member.bio}</p>
+
+                {/* Skills */}
+                <div className="flex flex-wrap justify-center gap-2">
+                  {member.skills.map((skill, skillIndex) => (
+                    <motion.span
+                      key={skill}
+                      className="px-3 py-1 bg-electric/10 text-electric text-xs rounded-full"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: index * 0.2 + skillIndex * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{
+                        scale: 1.1,
+                        backgroundColor: 'hsl(186, 100%, 20%)',
+                        transition: { duration: 0.2 }
+                      }}
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
                 </div>
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-gradient-to-br from-electric/10 to-transparent"
-                  initial={{ opacity: 0 }}
-                  whileHover={{ opacity: 1 }}
-                  transition={{ duration: 0.3 }}
-                />
-              </div>
+              </motion.div>
 
-              <h3 className="text-xl font-semibold mb-2">{member.name}</h3>
-              <p className="text-electric font-medium mb-4">{member.role}</p>
-              <p className="text-muted-foreground text-sm mb-6">{member.bio}</p>
-
-              {/* Social Links */}
-              <div className="flex justify-center space-x-4">
-                {member.social.map((social, socialIndex) => (
-                  <motion.a
-                    key={socialIndex}
-                    href={social.href}
-                    className="text-muted-foreground hover:text-electric transition-colors"
-                    whileHover={{ scale: 1.2 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <social.icon size={20} />
-                  </motion.a>
-                ))}
-              </div>
+              {/* Hover Glow Effect */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-br from-electric/5 to-transparent rounded-xl"
+                initial={{ opacity: 0 }}
+                whileHover={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              />
             </motion.div>
           ))}
-
-          {/* Hiring Card */}
-          <motion.div
-            className="group holographic-card rounded-2xl p-8 text-center border-2 border-dashed border-electric/30"
-            whileHover={{ scale: 1.05 }}
-          >
-            <div className="w-32 h-32 rounded-full mx-auto mb-6 bg-gradient-to-br from-electric/10 to-electric/20 flex items-center justify-center">
-              <Plus className="w-12 h-12 text-electric" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Join Our Team</h3>
-            <p className="text-electric font-medium mb-4">We're Hiring!</p>
-            <p className="text-muted-foreground text-sm mb-6">
-              Looking for passionate developers and AI enthusiasts to join our growing team.
-            </p>
-            <MagneticButton variant="primary" size="sm">
-              View Openings
-            </MagneticButton>
-          </motion.div>
         </div>
       </div>
     </section>

@@ -7,6 +7,9 @@ gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
 // Global GSAP configuration
 export function initializeGSAP() {
+  // Clear any existing ScrollTrigger instances
+  ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+  
   // Set global animation defaults
   gsap.defaults({
     duration: 1,
@@ -19,8 +22,10 @@ export function initializeGSAP() {
     ignoreMobileResize: true
   });
 
-  // Smooth scroll configuration
-  ScrollTrigger.normalizeScroll(true);
+  // Smooth scroll configuration - only if available
+  if (typeof ScrollTrigger.normalizeScroll === 'function') {
+    ScrollTrigger.normalizeScroll(true);
+  }
 
   // Performance optimizations - only if elements exist
   const gsapElements = document.querySelectorAll('[data-gsap]');
@@ -40,6 +45,11 @@ export function initializeGSAP() {
       ScrollTrigger.refresh();
     }, 250);
   });
+
+  // Cleanup function
+  return () => {
+    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+  };
 }
 
 // Animation presets
@@ -70,22 +80,97 @@ export const animations = {
   }
 };
 
-// Scroll-triggered zoom effects
-export function createZoomAnimation(element: Element) {
+// Advanced 3D parallax system
+export function createAdvancedParallax(element: Element, options: {
+  speed?: number;
+  direction?: 'up' | 'down' | 'left' | 'right';
+  depth?: number;
+  perspective?: number;
+} = {}) {
+  const { speed = 0.5, direction = 'up', depth = 100, perspective = 1000 } = options;
+  
   return gsap.timeline({
     scrollTrigger: {
       trigger: element,
       start: 'top bottom',
       end: 'bottom top',
       scrub: 1,
+      onUpdate: (self) => {
+        const progress = self.progress;
+        const offset = progress * speed * depth;
+        
+        let transform = '';
+        switch (direction) {
+          case 'up':
+            transform = `translateY(${-offset}px) translateZ(${depth * progress}px)`;
+            break;
+          case 'down':
+            transform = `translateY(${offset}px) translateZ(${depth * progress}px)`;
+            break;
+          case 'left':
+            transform = `translateX(${-offset}px) translateZ(${depth * progress}px)`;
+            break;
+          case 'right':
+            transform = `translateX(${offset}px) translateZ(${depth * progress}px)`;
+            break;
+        }
+        
+        gsap.set(element, { 
+          transform,
+          transformPerspective: perspective,
+          force3D: true
+        });
+      }
     }
-  }).to(element, {
-    scale: 1.1,
-    ease: 'none'
   });
 }
 
-// Parallax utility
+// Scroll-triggered zoom effects with perspective
+export function createPerspectiveZoom(element: Element, options: {
+  zoomInScale?: number;
+  zoomOutScale?: number;
+  rotationX?: number;
+  rotationY?: number;
+  start?: string;
+  end?: string;
+} = {}) {
+  const {
+    zoomInScale = 1.1,
+    zoomOutScale = 0.95,
+    rotationX = 15,
+    rotationY = 15,
+    start = 'top bottom',
+    end = 'bottom top'
+  } = options;
+
+  return gsap.timeline({
+    scrollTrigger: {
+      trigger: element,
+      start,
+      end,
+      scrub: 1,
+      onUpdate: (self) => {
+        const progress = self.progress;
+        const scale = progress < 0.5 
+          ? gsap.utils.interpolate(1, zoomInScale, progress * 2)
+          : gsap.utils.interpolate(zoomInScale, zoomOutScale, (progress - 0.5) * 2);
+        
+        const rotationXValue = gsap.utils.interpolate(0, rotationX, progress);
+        const rotationYValue = gsap.utils.interpolate(0, rotationY, progress);
+        
+        gsap.set(element, { 
+          scale,
+          rotationX: rotationXValue,
+          rotationY: rotationYValue,
+          transformPerspective: 1000,
+          force3D: true
+        });
+      }
+    }
+  });
+}
+
+// Parallax utility with enhanced performance
 export function createParallax(element: Element, speed: number = 0.5) {
   return gsap.to(element, {
     yPercent: -50 * speed,
@@ -99,72 +184,90 @@ export function createParallax(element: Element, speed: number = 0.5) {
   });
 }
 
-// Text reveal animation
-export function createTextReveal(element: Element) {
+// Advanced text reveal animation
+export function createTextReveal(element: Element, options: {
+  duration?: number;
+  stagger?: number;
+  ease?: string;
+} = {}) {
+  const { duration = 1, stagger = 0.1, ease = 'power3.out' } = options;
+  
   const text = element.textContent;
-  element.innerHTML = text?.split('').map(char => 
-    `<span style="display: inline-block; opacity: 0; transform: translateY(20px);">${char === ' ' ? '&nbsp;' : char}</span>`
-  ).join('') || '';
+  if (!text) return;
+  
+  // Clear element and create spans for each character
+  element.innerHTML = '';
+  const chars = text.split('').map(char => {
+    const span = document.createElement('span');
+    span.textContent = char === ' ' ? '\u00A0' : char;
+    span.style.display = 'inline-block';
+    element.appendChild(span);
+    return span;
+  });
+  
+  // Animate each character
+  return gsap.fromTo(chars, 
+    { opacity: 0, y: 50, rotationX: -90 },
+    { 
+      opacity: 1, 
+      y: 0, 
+      rotationX: 0, 
+      duration, 
+      stagger, 
+      ease,
+      transformPerspective: 1000
+    }
+  );
+}
 
-  return gsap.to(element.children, {
-    opacity: 1,
-    y: 0,
-    duration: 0.05,
-    stagger: 0.02,
-    ease: 'power3.out',
+// Multi-layer parallax system
+export function createMultiLayerParallax(layers: Array<{
+  element: Element;
+  speed: number;
+  direction?: 'up' | 'down' | 'left' | 'right';
+}>) {
+  const timelines: gsap.core.Timeline[] = [];
+  
+  layers.forEach(({ element, speed, direction = 'up' }) => {
+    const timeline = createAdvancedParallax(element, { speed, direction });
+    timelines.push(timeline);
+  });
+  
+  return timelines;
+}
+
+// Performance optimization utilities
+export function enableGPUAcceleration(elements: Element[]) {
+  elements.forEach(element => {
+    gsap.set(element, {
+      force3D: true,
+      willChange: 'transform',
+      backfaceVisibility: 'hidden'
+    });
+  });
+}
+
+export function createScrollLinkedRotation(element: Element, options: {
+  rotationX?: number;
+  rotationY?: number;
+  rotationZ?: number;
+  start?: string;
+  end?: string;
+} = {}) {
+  const { rotationX = 360, rotationY = 0, rotationZ = 0, start = 'top bottom', end = 'bottom top' } = options;
+  
+  return gsap.timeline({
     scrollTrigger: {
       trigger: element,
-      start: 'top 80%'
+      start,
+      end,
+      scrub: 1
     }
+  }).to(element, {
+    rotationX,
+    rotationY,
+    rotationZ,
+    transformPerspective: 1000,
+    ease: 'none'
   });
-}
-
-// Neural network pulse animation
-export function createNeuralPulse(nodes: Element[]) {
-  return gsap.timeline({ repeat: -1 }).to(nodes, {
-    scale: 1.2,
-    opacity: 1,
-    duration: 0.5,
-    stagger: 0.1,
-    ease: 'power2.inOut',
-    yoyo: true,
-    repeat: 1
-  });
-}
-
-// Magnetic hover effect
-export function createMagneticHover(element: Element) {
-  const handleMouseMove = (e: Event) => {
-    const mouseEvent = e as MouseEvent;
-    const rect = element.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    
-    const deltaX = (mouseEvent.clientX - centerX) * 0.1;
-    const deltaY = (mouseEvent.clientY - centerY) * 0.1;
-    
-    gsap.to(element, {
-      x: deltaX,
-      y: deltaY,
-      duration: 0.3,
-      ease: 'power2.out'
-    });
-  };
-
-  const handleMouseLeave = () => {
-    gsap.to(element, {
-      x: 0,
-      y: 0,
-      duration: 0.3,
-      ease: 'power2.out'
-    });
-  };
-
-  element.addEventListener('mousemove', handleMouseMove);
-  element.addEventListener('mouseleave', handleMouseLeave);
-
-  return () => {
-    element.removeEventListener('mousemove', handleMouseMove);
-    element.removeEventListener('mouseleave', handleMouseLeave);
-  };
 }

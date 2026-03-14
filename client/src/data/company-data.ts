@@ -436,8 +436,8 @@ export const services: Service[] = [
   }
 ];
 
-// Portfolio Projects
-export const portfolioProjects: Project[] = [
+// Projects
+export const projects: Project[] = [
   {
     id: 'ecommerce-ai',
     title: 'AI-Powered E-commerce Platform',
@@ -630,7 +630,7 @@ export const companyData = {
   stats: companyStats,
   team: teamMembers,
   services,
-  projects: portfolioProjects,
+  projects: projects,
   contact: contactInfo,
   technology: technologyStack
 };
